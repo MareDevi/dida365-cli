@@ -1,0 +1,115 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+            bin: dida365
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            archive: tar.gz
+            bin: dida365
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            archive: tar.gz
+            bin: dida365
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            archive: tar.gz
+            bin: dida365
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: zip
+            bin: dida365.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+
+      - name: Build release binary
+        run: cargo build --release --locked --target ${{ matrix.target }} -p dida365-cli
+
+      - name: Package Unix archive
+        if: matrix.archive == 'tar.gz'
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          stage="dida365-${tag}-${{ matrix.target }}"
+          mkdir -p "${stage}/skills/dida365/references" dist
+          cp "target/${{ matrix.target }}/release/${{ matrix.bin }}" "${stage}/"
+          cp README.md LICENSE "${stage}/"
+          cp skills/dida365/SKILL.md "${stage}/skills/dida365/"
+          cp skills/dida365/references/commands.md "${stage}/skills/dida365/references/"
+          tar -czf "dist/${stage}.tar.gz" "${stage}"
+
+      - name: Package Windows archive
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $tag = $env:GITHUB_REF_NAME
+          $stage = "dida365-$tag-${{ matrix.target }}"
+          New-Item -ItemType Directory -Force -Path "$stage/skills/dida365/references", "dist" | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/${{ matrix.bin }}" "$stage/"
+          Copy-Item "README.md", "LICENSE" "$stage/"
+          Copy-Item "skills/dida365/SKILL.md" "$stage/skills/dida365/"
+          Copy-Item "skills/dida365/references/commands.md" "$stage/skills/dida365/references/"
+          Compress-Archive -Path "$stage" -DestinationPath "dist/$stage.zip"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dida365-${{ matrix.target }}
+          path: dist/*
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum dida365-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/*
