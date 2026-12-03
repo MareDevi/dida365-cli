@@ -1,0 +1,157 @@
+[
+  {
+    "id": "tt-fall-2025",
+    "name": "Fall-2025",
+    "startDate": "2025-09-07T16:00:00.000+0000",
+    "reminders": ["TRIGGER:-PT10M"],
+    "courses": [
+      {
+        "id": "course-alg",
+        "name": "Algorithms",
+        "color": "#5DD1A8",
+        "items": [
+          {
+            "room": "Hall-A201",
+            "teacher": "Prof. Lin",
+            "weekday": 3,
+            "startLesson": 3,
+            "endLesson": 5,
+            "weeks": [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+          }
+        ]
+      },
+      {
+        "id": "course-eth",
+        "name": "Ethics Seminar",
+        "color": "#5992F8",
+        "items": [
+          {
+            "room": "Hall-B305",
+            "teacher": "Dr. Zhao",
+            "weekday": 5,
+            "startLesson": 10,
+            "endLesson": 11,
+            "weeks": [11, 10, 9]
+          },
+          {
+            "room": "Hall-B305",
+            "teacher": "Dr. Zhao",
+            "weekday": 5,
+            "startLesson": 10,
+            "endLesson": 11,
+            "weeks": [11, 10, 9]
+          }
+        ]
+      },
+      {
+        "id": "course-la",
+        "name": "Linear Algebra",
+        "color": "#FFE599",
+        "items": [
+          {
+            "room": "Hall-A102",
+            "teacher": "Prof. Chen",
+            "weekday": 1,
+            "startLesson": 3,
+            "endLesson": 4,
+            "weeks": [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+          },
+          {
+            "room": "Hall-C108",
+            "teacher": "Prof. Chen",
+            "weekday": 3,
+            "startLesson": 8,
+            "endLesson": 10,
+            "weeks": [16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+          }
+        ]
+      }
+    ],
+    "lessonTimes": {
+      "1": ["08:00", "08:45"],
+      "2": ["08:50", "09:35"],
+      "3": ["09:50", "10:35"],
+      "4": ["10:40", "11:25"],
+      "5": ["11:30", "12:15"],
+      "6": ["13:00", "13:45"],
+      "7": ["13:50", "14:35"],
+      "8": ["14:45", "15:30"],
+      "9": ["15:40", "16:25"],
+      "10": ["16:35", "17:20"],
+      "11": ["17:25", "18:10"],
+      "12": ["18:30", "19:15"],
+      "13": ["19:20", "20:05"],
+      "14": ["20:10", "20:55"]
+    },
+    "weekCount": 18,
+    "sortOrder": 458752,
+    "createdTime": "2025-08-25T04:16:41.262+0000",
+    "etag": "fixture01"
+  },
+  {
+    "id": "tt-fall-2026",
+    "name": "2026-2027-1",
+    "startDate": "2026-09-12T16:00:00.000+0000",
+    "reminders": ["TRIGGER:-PT10M"],
+    "courses": [
+      {
+        "id": "course-ds",
+        "name": "Digital Systems",
+        "color": "#6FE9BE",
+        "items": [
+          {
+            "room": "Lab-516",
+            "teacher": "Prof. Wu",
+            "weekday": 4,
+            "startLesson": 9,
+            "endLesson": 11,
+            "weeks": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+          }
+        ]
+      },
+      {
+        "id": "course-phy",
+        "name": "Physics Lab",
+        "color": "#9F4CEF",
+        "items": [
+          {
+            "room": "Lab-105",
+            "teacher": "Dr. Sun",
+            "weekday": 2,
+            "startLesson": 1,
+            "endLesson": 2,
+            "weeks": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+          },
+          {
+            "room": "Lab-104",
+            "teacher": "Dr. Sun",
+            "weekday": 5,
+            "startLesson": 3,
+            "endLesson": 5,
+            "weeks": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+          }
+        ]
+      }
+    ],
+    "lessonTimes": {
+      "1": ["08:00", "08:45"],
+      "2": ["08:50", "09:35"],
+      "3": ["09:50", "10:35"],
+      "4": ["10:40", "11:25"],
+      "5": ["11:30", "12:15"],
+      "6": ["13:00", "13:45"],
+      "7": ["13:50", "14:35"],
+      "8": ["14:45", "15:30"],
+      "9": ["15:40", "16:25"],
+      "10": ["16:35", "17:20"],
+      "11": ["17:25", "18:10"],
+      "12": ["18:30", "19:15"],
+      "13": ["19:20", "20:05"],
+      "14": ["20:10", "20:55"]
+    },
+    "weekCount": 18,
+    "sortOrder": 524288,
+    "createdTime": "2026-10-03T02:09:04.839+0000",
+    "etag": "fixture02"
+  }
+]

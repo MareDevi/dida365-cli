@@ -1,0 +1,30 @@
+[tools]
+rust = "stable"
+taplo = "latest"
+
+[env]
+RUST_BACKTRACE = "1"
+
+[tasks.fmt]
+run = "cargo fmt --all && taplo fmt"
+
+[tasks.fmt-check]
+run = "cargo fmt --all -- --check"
+
+[tasks.lint]
+run = "cargo clippy --workspace --all-targets --all-features -- -D warnings"
+
+[tasks.test]
+run = "cargo test --workspace --all-features"
+
+[tasks.build]
+run = "cargo build --workspace"
+
+[tasks.release]
+run = "cargo build --release -p dida365-cli"
+
+[tasks.check]
+depends = ["fmt-check", "lint", "test"]
+
+[tasks.install]
+run = "cargo install --path crates/dida365-cli"

@@ -1,0 +1,39 @@
+[package]
+name = "dida365-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Command line client for Dida365"
+
+[lib]
+name = "dida365_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "dida365"
+path = "src/main.rs"
+
+[dependencies]
+anstream.workspace = true
+anyhow.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+comfy-table.workspace = true
+dida365-api = { path = "../dida365-api" }
+jiff.workspace = true
+owo-colors.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+assert_cmd.workspace = true
+predicates.workspace = true
+tempfile.workspace = true
+wiremock.workspace = true
+
+[lints]
+workspace = true
